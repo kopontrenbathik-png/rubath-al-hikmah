@@ -3,28 +3,52 @@ media:
   output: images
 
 content:
-  - name: pengaturan_web
-    label: Pengaturan Website & Info PSB
+  - name: pengaturan_desain
+    label: 1. Desain, Logo & Warna Website
+    type: file
+    path: data.json
+    fields:
+      - name: logo
+        label: Upload Logo Pondok Pesantren
+        type: image
+      - name: ukuran_logo
+        label: Ukuran Tinggi Logo (dalam piksel, contoh 60 atau 85)
+        type: number
+      - name: warna_utama
+        label: Warna Utama Website (Tombol & Garis Judul)
+        type: color
+      - name: warna_gelap
+        label: Warna Gelap (Top Bar & Footer Bawah)
+        type: color
+      - name: warna_aksen
+        label: Warna Aksen Sorotan (Badge & Tombol Spanduk)
+        type: color
+
+  - name: halaman_utama
+    label: 2. Beranda, Running Text & Spanduk
     type: file
     path: data.json
     fields:
       - name: nama_pondok
         label: Nama Pondok Pesantren
         type: string
-      - name: slogan
-        label: Slogan Besar di Spanduk Utama
+      - name: running_text
+        label: Teks Berjalan (Running Text Atas)
         type: string
-      - name: logo
-        label: Logo Pondok Pesantren
-        type: image
       - name: banner_utama
         label: Foto Latar Spanduk Utama (Hero Banner)
         type: image
-      - name: running_text
-        label: Teks Berjalan (Top Bar Pengumuman)
+      - name: slogan
+        label: Slogan Besar di Spanduk Utama
         type: string
+
+  - name: konten_halaman
+    label: 3. Profil, Info PSB & Galeri
+    type: file
+    path: data.json
+    fields:
       - name: profil
-        label: Profil Singkat Pondok
+        label: Isi Halaman Profil Pondok
         type: text
       - name: info_psb
         label: Informasi & Syarat PSB
@@ -37,5 +61,5 @@ content:
         type: image
         list: true
       - name: alamat
-        label: Alamat Lengkap Pondok
+        label: Alamat Lengkap & Kontak Footer
         type: string
