@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pondok Pesantren Rubath Al Hikmah</title>
+    <style>
+        :root { --primary: #0f5132; --secondary: #198754; --accent: #ffc107; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--bg); color: #333; line-height: 1.6; }
+        
+        /* Running Text */
+        .ticker-wrap { background-color: #093320; color: var(--accent); padding: 8px 0; font-weight: 600; font-size: 14px; border-bottom: 2px solid var(--accent); }
+        
+        /* Header & Logo */
+        header { background: linear-gradient(135deg, var(--primary), #146c43); color: white; text-align: center; padding: 45px 20px; }
+        header img { max-height: 95px; margin-bottom: 15px; border-radius: 10px; background: white; padding: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: none; margin-left: auto; margin-right: auto; }
+        header h1 { margin: 0; font-size: 30px; letter-spacing: 0.5px; }
+        header p { margin: 10px auto 0; max-width: 650px; font-size: 16px; opacity: 0.95; }
+
+        /* Container & Card */
+        .container { max-width: 850px; margin: 25px auto; padding: 0 15px; }
+        .card { background: white; padding: 28px; margin-bottom: 22px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+        h2 { color: var(--primary); margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px; }
+        .pre-text { white-space: pre-line; font-size: 15.5px; }
+
+        /* Tombol PSB */
+        .btn-daftar { display: inline-block; background-color: var(--secondary); color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-top: 15px; transition: 0.3s; box-shadow: 0 3px 6px rgba(25,135,84,0.3); }
+        .btn-daftar:hover { background-color: #146c43; transform: translateY(-2px); }
+
+        /* Galeri Foto */
+        .galeri-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
+        .galeri-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; transition: 0.3s; }
+        .galeri-grid img:hover { transform: scale(1.03); }
+
+        footer { text-align: center; padding: 25px 15px; background: #093320; color: #ddd; font-size: 14px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+    <marquee id="running-text" behavior="scroll" direction="left">Memuat pengumuman...</marquee>
+</div>
+
+<header>
+    <img id="logo-pondok" src="" alt="Logo Pondok">
+    <h1 id="nama-pondok">Pondok Pesantren Rubath Al Hikmah</h1>
+    <p id="slogan-pondok">Mencetak Generasi Berakhlak Mulia</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Profil Singkat</h2>
+        <p id="profil-pondok" class="pre-text">Memuat profil...</p>
+    </div>
+
+    <div class="card">
+        <h2>Informasi Penerimaan Santri Baru (PSB)</h2>
+        <p id="info-psb" class="pre-text">Memuat informasi PSB...</p>
+        <a id="btn-daftar" href="#" target="_blank" class="btn-daftar">Daftar Online / Hubungi Panitia PSB</a>
+    </div>
+
+    <div class="card" id="section-galeri" style="display:none;">
+        <h2>Galeri Kegiatan Santri</h2>
+        <div class="galeri-grid" id="wadah-galeri"></div>
+    </div>
+</div>
+
+<footer>
+    <p id="alamat-pondok">Alamat Pondok Pesantren</p>
+    <p>&copy; 2026 Pondok Pesantren Rubath Al Hikmah</p>
+</footer>
+
+<script>
+    fetch('data.json?v=' + new Date().getTime())
+        .then(res => res.json())
+        .then(data => {
+            if(data.nama_pondok) {
+                document.getElementById('nama-pondok').innerText = data.nama_pondok;
+                document.title = data.nama_pondok;
+            }
+            if(data.slogan) document.getElementById('slogan-pondok').innerText = data.slogan;
+            if(data.running_text) document.getElementById('running-text').innerText = data.running_text;
+            if(data.profil) document.getElementById('profil-pondok').innerText = data.profil;
+            if(data.info_psb) document.getElementById('info-psb').innerText = data.info_psb;
+            if(data.alamat) document.getElementById('alamat-pondok').innerText = data.alamat;
+            if(data.link_daftar) document.getElementById('btn-daftar').href = data.link_daftar;
+
+            if(data.logo && data.logo.trim() !== "") {
+                const imgLogo = document.getElementById('logo-pondok');
+                imgLogo.src = data.logo;
+                imgLogo.style.display = 'block';
+            }
+
+            if(data.foto_kegiatan && data.foto_kegiatan.length > 0) {
+                document.getElementById('section-galeri').style.display = 'block';
+                const wadah = document.getElementById('wadah-galeri');
+                data.foto_kegiatan.forEach(foto => {
+                    if(foto && foto.trim() !== "") {
+                        const img = document.createElement('img');
+                        img.src = foto;
+                        img.alt = "Kegiatan Santri";
+                        wadah.appendChild(img);
+                    }
+                });
+            }
+        })
+        .catch(err => console.error('Gagal memuat data:', err));
+</script>
+
+</body>
+</html>
