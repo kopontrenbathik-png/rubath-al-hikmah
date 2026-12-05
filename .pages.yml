@@ -3,63 +3,51 @@ media:
   output: images
 
 content:
-  - name: pengaturan_desain
-    label: 1. Desain, Logo & Warna Website
+  - name: dashboard_utama
+    label: Dashboard Pengaturan Website
     type: file
     path: data.json
     fields:
       - name: logo
-        label: Upload Logo Pondok Pesantren
+        label: 1. Upload Logo Pondok Pesantren
         type: image
       - name: ukuran_logo
-        label: Ukuran Tinggi Logo (dalam piksel, contoh 60 atau 85)
+        label: 2. Ukuran Tinggi Logo (dalam piksel, contoh 60 atau 85)
         type: number
-      - name: warna_utama
-        label: Warna Utama Website (Tombol & Garis Judul)
-        type: color
-      - name: warna_gelap
-        label: Warna Gelap (Top Bar & Footer Bawah)
-        type: color
-      - name: warna_aksen
-        label: Warna Aksen Sorotan (Badge & Tombol Spanduk)
-        type: color
-
-  - name: halaman_utama
-    label: 2. Beranda, Running Text & Spanduk
-    type: file
-    path: data.json
-    fields:
+      - name: tema_warna
+        label: 3. Pilih Tema Warna Website
+        type: select
+        options:
+          values:
+            - Hijau Gelap & Oranye Gelap (Default)
+            - Oranye Gelap Dominan & Hijau Tua
+            - Hijau Zamrud & Emas Klasik
+            - Cokelat Gelap & Oranye Bata
       - name: nama_pondok
-        label: Nama Pondok Pesantren
+        label: 4. Nama Pondok Pesantren
         type: string
       - name: running_text
-        label: Teks Berjalan (Running Text Atas)
+        label: 5. Teks Berjalan (Running Text Atas)
         type: string
       - name: banner_utama
-        label: Foto Latar Spanduk Utama (Hero Banner)
+        label: 6. Foto Latar Spanduk Utama (Hero Banner)
         type: image
       - name: slogan
-        label: Slogan Besar di Spanduk Utama
+        label: 7. Slogan Besar di Spanduk Utama
         type: string
-
-  - name: konten_halaman
-    label: 3. Profil, Info PSB & Galeri
-    type: file
-    path: data.json
-    fields:
       - name: profil
-        label: Isi Halaman Profil Pondok
+        label: 8. Isi Halaman Profil Pondok
         type: text
       - name: info_psb
-        label: Informasi & Syarat PSB
+        label: 9. Informasi & Syarat PSB
         type: text
       - name: link_daftar
-        label: Link Google Form / WhatsApp Panitia
+        label: 10. Link Google Form / WhatsApp Panitia
         type: string
       - name: foto_kegiatan
-        label: Galeri Foto Kegiatan Santri
+        label: 11. Galeri Foto Kegiatan Santri
         type: image
         list: true
       - name: alamat
-        label: Alamat Lengkap & Kontak Footer
+        label: 12. Alamat Lengkap & Kontak Footer
         type: string
