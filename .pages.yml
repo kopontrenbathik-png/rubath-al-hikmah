@@ -12,25 +12,46 @@ content:
         label: 1. Upload Logo Pondok Pesantren
         type: image
       - name: ukuran_logo
-        label: 2. Ukuran Tinggi Logo (piksel, contoh 60)
+        label: 2. Ukuran Tinggi Logo (piksel, contoh 65)
+        type: number
+      - name: gambar_arab
+        label: 3. Upload Gambar Tulisan Arab Kop (Opsional)
+        type: image
+      - name: tinggi_arab
+        label: 4. Ukuran Tinggi Gambar Arab (piksel, contoh 28)
         type: number
       - name: nama_pondok
-        label: 3. Nama Pondok Pesantren
+        label: 5. Nama Pondok Pesantren
         type: string
+      - name: font_kop
+        label: 6. Jenis Font Judul Kop Website
+        type: select
+        options:
+          values:
+            - Merriweather (Klasik Resmi)
+            - Playfair Display (Elegan Mewah)
+            - Lora (Kaligrafi Modern)
+            - Plus Jakarta Sans (Tegas Minimalis)
+      - name: spasi_huruf_kop
+        label: 7. Spasi Antar Huruf Judul Kop (piksel, contoh 0 atau 1 atau 2)
+        type: number
+      - name: jarak_baris_kop
+        label: 8. Jarak Spasi Antar Baris Kalimat Kop (piksel, contoh 4)
+        type: number
       - name: running_text
-        label: 4. Teks Berjalan (Info Terkini Atas)
+        label: 9. Teks Berjalan (Info Terkini Atas)
         type: string
       - name: banner_utama
-        label: 5. Foto Latar Spanduk Utama (Hero Banner)
+        label: 10. Foto Latar Spanduk Utama (Hero Banner)
         type: image
       - name: slogan
-        label: 6. Slogan / Visi Utama di Spanduk
+        label: 11. Slogan / Visi Utama di Spanduk
         type: string
       - name: link_daftar
-        label: 7. Kontak WA Panitia (Format 62812xxx atau Link Form)
+        label: 12. Kontak WA Panitia (Format 62812xxx atau Link Form)
         type: string
       - name: pilar_unggulan
-        label: 8. Tiga Pilar Unggulan (Nomor 01, 02, 03)
+        label: 13. Tiga Pilar Unggulan (Nomor 01, 02, 03)
         type: object
         list: true
         fields:
@@ -41,16 +62,16 @@ content:
             label: Keterangan Singkat
             type: text
       - name: profil
-        label: 9. Profil & Sejarah Pondok
+        label: 14. Profil & Sejarah Pondok
         type: text
       - name: visi_misi
-        label: 10. Visi, Misi & Tujuan
+        label: 15. Visi, Misi & Tujuan
         type: text
       - name: info_psb
-        label: 11. Informasi Penerimaan Santri Baru (PSB)
+        label: 16. Informasi Penerimaan Santri Baru (PSB)
         type: text
       - name: berita_terkini
-        label: 12. Berita & Pengumuman Pondok (Bisa Tambah Terus)
+        label: 17. Berita & Pengumuman Pondok (Bisa Tambah Terus)
         type: object
         list: true
         fields:
@@ -70,26 +91,32 @@ content:
             label: Foto Berita (Opsional)
             type: image
       - name: fitur_tambahan
-        label: 13. TAMBAH FITUR / SEKSI BARU (Dinamis)
+        label: 18. TAMBAH FITUR / MENU BARU (Misal Wali Santri)
         type: object
         list: true
         fields:
           - name: nama_menu
-            label: Nama Menu di Navigasi Atas (contoh Jadwal Santri)
+            label: Nama Menu di Navigasi Atas (contoh Wali Santri)
             type: string
           - name: judul_seksi
-            label: Judul Bagian di Halaman
+            label: Judul Halaman / Layanan
             type: string
           - name: isi_fitur
-            label: Isi / Keterangan Lengkap Fitur
+            label: Penjelasan / Panduan Layanan
             type: text
           - name: foto_fitur
-            label: Foto Pendukung (Opsional)
+            label: Foto / Poster Panduan (Opsional)
             type: image
+          - name: teks_tombol
+            label: Tulisan pada Tombol (contoh Masuk Portal Wali Santri)
+            type: string
+          - name: link_fitur
+            label: Link Tujuan Tombol (Link Google Form / WA / Aplikasi)
+            type: string
       - name: foto_kegiatan
-        label: 14. Galeri Foto Kegiatan Santri
+        label: 19. Galeri Foto Kegiatan Santri
         type: image
         list: true
       - name: alamat
-        label: 15. Alamat Lengkap Pondok (Footer)
+        label: 20. Alamat Lengkap Pondok (Footer)
         type: string
