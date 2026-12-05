@@ -1,11 +1,14 @@
 {
   "nama_pondok": "Pondok Pesantren Rubath Al Hikmah",
   "slogan": "Mencetak Generasi Berakhlak Mulia, Berilmu Amaliyah, dan Beramal Ilmiyah",
-  "logo": "",
+  "logo": "images/1000190168 (1).png",
   "running_text": "Selamat Datang di Website Resmi Pondok Pesantren Rubath Al Hikmah — Pendaftaran Santri Baru (PSB) Tahun Ajaran Baru Telah Dibuka!",
   "profil": "Pondok Pesantren Rubath Al Hikmah adalah lembaga pendidikan Islam yang memadukan kajian kitab kuning (salaf) dengan pendidikan karakter dan wawasan modern untuk mencetak generasi tangguh.",
   "info_psb": "Syarat Pendaftaran:\n1. Fotokopi Kartu Keluarga (KK) & Akta Kelahiran\n2. Fotokopi Ijazah terakhir / Surat Keterangan Lulus\n3. Pas foto terbaru ukuran 3x4 (4 lembar)",
-  "link_daftar": "https://wa.me",
-  "foto_kegiatan": [],
-  "alamat": "Jl. Pendidikan No. 1, Lingkungan Pondok Pesantren Rubath Al Hikmah"
+  "link_daftar": "https://wa.me085126377846",
+  "foto_kegiatan": [
+    "images/Putih dan Hijau Modern Kajian Singkat Makna Hijrah Yang Sebenarnya Youtube _20260726_030955_0000.png",
+    "images/Emas Hijau Putih Sederhana Maulid Nabi Muhammad SAW Ceramah Thumbnail YouTu_20260725_182819_0000.png"
+  ],
+  "alamat": "Jalur 8 Jembatan 5 RT. 004 RW. 002 Desa Telang Rejo KEcamatan Muara Telang Kabupaten Banyuasin Provinsi Sumatera Selatan"
 }
