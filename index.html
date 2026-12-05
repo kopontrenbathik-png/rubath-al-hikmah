@@ -11,11 +11,13 @@
 body{font-family:'Plus Jakarta Sans',sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.7}
 .top-bar{background:var(--green);color:#fff;font-size:13px;padding:7px 5%;display:flex;align-items:center;border-bottom:2px solid var(--orange)}
 .badge{background:var(--orange);color:#fff;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
-.navbar{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:999;flex-wrap:wrap;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand img{height:56px;width:auto;object-fit:contain;display:none}
-.brand span{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--orange)}
-.brand h1{margin:0;font-family:'Merriweather',serif;font-size:19px;color:var(--green);font-weight:900}
+.navbar{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:999;flex-wrap:wrap;gap:14px}
+.brand{display:flex;align-items:center;gap:15px;text-decoration:none;color:inherit}
+.brand img#logo{height:62px;width:auto;object-fit:contain;display:none}
+.brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.brand-arab{height:28px;width:auto;object-fit:contain;display:none}
+.brand-sub{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--orange);line-height:1.2}
+.brand h1{margin:0;font-family:'Merriweather',serif;font-size:20px;color:var(--green);font-weight:900;line-height:1.25;letter-spacing:0px}
 .nav-menu{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .nav-item{position:relative}
 .nav-link{text-decoration:none;color:#334155;font-weight:600;font-size:14px;padding:8px 0;display:inline-block}
@@ -63,7 +65,14 @@ footer{background:var(--green);color:#cbd5e1;padding:42px 6% 24px;margin-top:55p
 <body>
 <div class="top-bar"><span class="badge">INFO TERKINI</span><marquee id="run">Selamat Datang di Portal Resmi Pondok Pesantren Rubath Al Hikmah...</marquee></div>
 <nav class="navbar">
-<a href="#" class="brand"><img id="logo" src="" alt="Logo"><div><span>PONDOK PESANTREN</span><h1 id="nama">Rubath Al Hikmah</h1></div></a>
+<a href="#" class="brand">
+<img id="logo" src="" alt="Logo">
+<div class="brand-text" id="brand-text">
+<img id="img-arab" class="brand-arab" src="" alt="Kaligrafi Arab">
+<span id="brand-sub" class="brand-sub">PONDOK PESANTREN</span>
+<h1 id="nama">Rubath Al Hikmah Telang Rejo Banyuasin</h1>
+</div>
+</a>
 <div class="nav-menu" id="nav-menu">
 <div class="nav-item"><a href="#profil" class="nav-link">Profil &#9662;</a><div class="dropdown"><a href="#profil">Sekilas & Sejarah</a><a href="#visi">Visi, Misi & Tujuan</a></div></div>
 <a href="#berita" class="nav-link" id="nav-berita" style="display:none">Berita</a>
@@ -74,7 +83,7 @@ footer{background:var(--green);color:#cbd5e1;padding:42px 6% 24px;margin-top:55p
 </nav>
 <section class="hero" id="hero">
 <div class="hero-box"><span class="hero-tag">Portal Resmi Lembaga Pendidikan Islam</span><h2 id="slogan">Mencetak Generasi Berakhlak Mulia, Berilmu Amaliyah & Beramal Ilmiyah</h2>
-<div class="quick-links"><a href="#psb" class="q-btn primary">Pendaftaran Santri Baru</a><a href="#profil" class="q-btn">Profil Pondok</a><a href="#visi" class="q-btn">Visi & Misi</a></div></div>
+<div class="quick-links" id="quick-links"><a href="#psb" class="q-btn primary">Pendaftaran Santri Baru</a><a href="#profil" class="q-btn">Profil Pondok</a><a href="#visi" class="q-btn">Visi & Misi</a></div></div>
 </section>
 <div class="wrap">
 <div id="wadah-pilar" class="pilar-grid" style="display:none"></div>
@@ -96,7 +105,14 @@ footer{background:var(--green);color:#cbd5e1;padding:42px 6% 24px;margin-top:55p
 <script>
 function formatWA(l){if(!l)return"#psb";let s=l.trim().replace(/[\s-]/g,'');if(/^08\d+/.test(s))return"https://wa.me"+s.substring(1);if(/^62\d+/.test(s))return"https://wa.me"+s;if(/^\+62\d+/.test(s))return"https://wa.me"+s.substring(1);return l.trim()}
 fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
-if(d.nama_pondok){document.getElementById('nama').innerText=d.nama_pondok.replace(/pondok pesantren/i,'').trim()||d.nama_pondok;document.getElementById('f-nama').innerText=d.nama_pondok;document.title=d.nama_pondok}
+const elNama=document.getElementById('nama');
+const elSub=document.getElementById('brand-sub');
+const elBrandBox=document.getElementById('brand-text');
+if(d.nama_pondok){elNama.innerText=d.nama_pondok.replace(/pondok pesantren/i,'').trim()||d.nama_pondok;document.getElementById('f-nama').innerText=d.nama_pondok;document.title=d.nama_pondok}
+if(d.font_kop){const fMap={'Playfair Display (Elegan Mewah)':"'Playfair Display',serif",'Lora (Kaligrafi Modern)':"'Lora',serif",'Plus Jakarta Sans (Tegas Minimalis)':"'Plus Jakarta Sans',sans-serif"};if(fMap[d.font_kop])elNama.style.fontFamily=fMap[d.font_kop]}
+if(d.spasi_huruf_kop!==undefined&&d.spasi_huruf_kop!==''){elNama.style.letterSpacing=d.spasi_huruf_kop+'px';elSub.style.letterSpacing=(Number(d.spasi_huruf_kop)+2)+'px'}
+if(d.jarak_baris_kop!==undefined&&d.jarak_baris_kop!==''){elBrandBox.style.gap=d.jarak_baris_kop+'px'}
+if(d.gambar_arab&&d.gambar_arab.trim()){const ar=document.getElementById('img-arab');ar.src=d.gambar_arab;ar.style.display='block';if(d.tinggi_arab)ar.style.height=d.tinggi_arab+'px'}
 if(d.slogan)document.getElementById('slogan').innerText=d.slogan;
 if(d.running_text)document.getElementById('run').innerText=d.running_text;
 if(d.profil)document.getElementById('txt-profil').innerText=d.profil;
@@ -109,7 +125,7 @@ if(d.logo&&d.logo.trim()){const l=document.getElementById('logo');l.src=d.logo;l
 if(d.banner_utama&&d.banner_utama.trim())document.getElementById('hero').style.backgroundImage=`url('${d.banner_utama}')`;
 if(d.pilar_unggulan&&d.pilar_unggulan.length){const wp=document.getElementById('wadah-pilar');wp.style.display='grid';d.pilar_unggulan.forEach((p,i)=>{wp.innerHTML+=`<div class="pilar-card"><div class="pilar-num">0${i+1}</div><h4>${p.judul||''}</h4><p class="pre">${p.deskripsi||''}</p></div>`})}
 if(d.berita_terkini&&d.berita_terkini.length){document.getElementById('berita').style.display='block';document.getElementById('nav-berita').style.display='inline-block';const wb=document.getElementById('wadah-berita');d.berita_terkini.forEach(b=>{wb.innerHTML+=`<div class="news-card">${b.foto?`<img src="${b.foto}">`:''}<div class="news-body"><div class="news-meta">${b.kategori||'Berita'} &bull; ${b.tanggal||''}</div><h4 style="margin:0 0 8px;color:var(--green)">${b.judul||''}</h4><p class="pre" style="font-size:14px">${b.isi||''}</p></div></div>`})}
-if(d.fitur_tambahan&&d.fitur_tambahan.length){const wf=document.getElementById('wadah-fitur-dinamis');const nm=document.getElementById('nav-menu');const bPsb=nm.querySelector('.btn-psb');d.fitur_tambahan.forEach((f,i)=>{const id='fitur-'+i;if(f.nama_menu){const a=document.createElement('a');a.href='#'+id;a.className='nav-link';a.innerText=f.nama_menu;nm.insertBefore(a,bPsb)}wf.innerHTML+=`<div class="box" id="${id}"><div class="sec-head"><span>${f.nama_menu||'Informasi'}</span><h3>${f.judul_seksi||''}</h3></div>${f.foto_fitur?`<img src="${f.foto_fitur}" style="max-width:100%;max-height:320px;border-radius:10px;margin-bottom:16px;display:block">`:''}<p class="pre">${f.isi_fitur||''}</p></div>`})}
+if(d.fitur_tambahan&&d.fitur_tambahan.length){const wf=document.getElementById('wadah-fitur-dinamis');const nm=document.getElementById('nav-menu');const ql=document.getElementById('quick-links');const bPsb=nm.querySelector('.btn-psb');d.fitur_tambahan.forEach((f,i)=>{const id='fitur-'+i;const btnUrl=f.link_fitur?formatWA(f.link_fitur):'';if(f.nama_menu){const a=document.createElement('a');a.href='#'+id;a.className='nav-link';a.innerText=f.nama_menu;nm.insertBefore(a,bPsb);ql.innerHTML+=`<a href="#${id}" class="q-btn">${f.nama_menu}</a>`}const tombolHtml=btnUrl?`<a href="${btnUrl}" target="_blank" class="btn-wa" style="margin-top:16px">${f.teks_tombol||'Buka Layanan '+f.nama_menu} &rarr;</a>`:'';wf.innerHTML+=`<div class="box" id="${id}"><div class="sec-head"><span>${f.nama_menu||'Layanan'}</span><h3>${f.judul_seksi||''}</h3></div>${f.foto_fitur?`<img src="${f.foto_fitur}" style="max-width:100%;max-height:320px;border-radius:10px;margin-bottom:16px;display:block">`:''}<p class="pre">${f.isi_fitur||''}</p>${tombolHtml}</div>`})}
 if(d.foto_kegiatan&&d.foto_kegiatan.length){document.getElementById('galeri').style.display='block';document.getElementById('nav-galeri').style.display='inline-block';const wg=document.getElementById('wadah-galeri');d.foto_kegiatan.forEach(f=>{if(f&&f.trim()){const i=document.createElement('img');i.src=f;wg.appendChild(i)}})}
 });
 </script>
