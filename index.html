@@ -6,34 +6,35 @@
 <title>Pondok Pesantren Rubath Al Hikmah</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--navy:#07264a;--blue:#0b4a8c;--gold:#f59e0b;--bg:#f8fafc}
+:root{--dark:#07264a;--main:#0b4a8c;--accent:#f59e0b;--bg:#f8fafc}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',sans-serif;margin:0;background:var(--bg);color:#1e293b;line-height:1.7}
-.top-bar{background:var(--navy);color:#fff;font-size:13px;padding:7px 20px;display:flex;align-items:center}
-.badge{background:var(--gold);color:#000;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
-.navbar{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand img{height:52px;display:none}
+.top-bar{background:var(--dark);color:#fff;font-size:13px;padding:7px 20px;display:flex;align-items:center}
+.badge{background:var(--accent);color:#000;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
+.navbar{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.brand img{height:55px;width:auto;object-fit:contain;display:none}
 .brand span{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#64748b}
-.brand h1{margin:0;font-family:'Merriweather',serif;font-size:20px;color:var(--navy);font-weight:900}
+.brand h1{margin:0;font-family:'Merriweather',serif;font-size:20px;color:var(--dark);font-weight:900}
 .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;color:#334155;font-weight:600;font-size:14px}
-.btn-psb{background:var(--blue);color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:700}
-.hero{position:relative;min-height:460px;background:var(--blue) center/cover;display:flex;align-items:flex-end;padding:55px 6%;color:#fff}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,38,74,.9) 0%,rgba(11,74,140,.65) 55%,rgba(7,38,74,.35) 100%)}
+.nav-links a:hover{color:var(--main)}
+.btn-psb{background:var(--main);color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:700}
+.hero{position:relative;min-height:460px;background:var(--main) center/cover;display:flex;align-items:flex-end;padding:55px 6%;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(0,0,0,.45) 65%,rgba(0,0,0,.2) 100%);opacity:.88}
 .hero-box{position:relative;z-index:2;max-width:700px}
-.hero-sub{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.hero-sub{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
 .hero h2{font-family:'Merriweather',serif;font-size:36px;line-height:1.25;margin:10px 0 18px}
-.hero-btn{display:inline-block;background:var(--gold);color:var(--navy);padding:12px 26px;border-radius:50px;font-weight:700;text-decoration:none}
+.hero-btn{display:inline-block;background:var(--accent);color:#000;padding:12px 26px;border-radius:50px;font-weight:700;text-decoration:none}
 .wrap{max-width:1080px;margin:45px auto;padding:0 20px}
 .card{background:#fff;border-radius:12px;padding:34px;margin-bottom:30px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e2e8f0}
-.title{font-family:'Merriweather',serif;font-size:23px;color:var(--navy);margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--blue);display:inline-block}
+.title{font-family:'Merriweather',serif;font-size:23px;color:var(--dark);margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--main);display:inline-block}
 .pre{white-space:pre-line;margin:0}
-.psb-box{background:linear-gradient(135deg,#f0f7ff,#e0efff);border-left:5px solid var(--blue)}
-.btn-big{display:inline-block;background:var(--blue);color:#fff;padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:700;margin-top:20px}
+.psb-box{background:#f8fafc;border-left:5px solid var(--main)}
+.btn-big{display:inline-block;background:var(--main);color:#fff;padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:700;margin-top:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:18px}
 .grid img{width:100%;height:200px;object-fit:cover;border-radius:10px}
-footer{background:var(--navy);color:#cbd5e1;padding:40px 6% 25px;margin-top:50px}
+footer{background:var(--dark);color:#cbd5e1;padding:40px 6% 25px;margin-top:50px}
 .f-flex{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:25px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:25px}
 .f-copy{text-align:center;font-size:13px;margin-top:20px;color:#94a3b8}
 @media(max-width:768px){.hero h2{font-size:25px}.nav-links{gap:12px}}
@@ -59,6 +60,10 @@ footer{background:var(--navy);color:#cbd5e1;padding:40px 6% 25px;margin-top:50px
 </footer>
 <script>
 fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+const r=document.documentElement.style;
+if(d.warna_utama)r.setProperty('--main',d.warna_utama);
+if(d.warna_gelap)r.setProperty('--dark',d.warna_gelap);
+if(d.warna_aksen)r.setProperty('--accent',d.warna_aksen);
 if(d.nama_pondok){document.getElementById('nama').innerText=d.nama_pondok.replace(/pondok pesantren/i,'').trim()||d.nama_pondok;document.getElementById('f-nama').innerText=d.nama_pondok;document.title=d.nama_pondok}
 if(d.slogan)document.getElementById('slogan').innerText=d.slogan;
 if(d.running_text)document.getElementById('run').innerText=d.running_text;
@@ -66,7 +71,7 @@ if(d.profil)document.getElementById('txt-profil').innerText=d.profil;
 if(d.info_psb)document.getElementById('txt-psb').innerText=d.info_psb;
 if(d.alamat)document.getElementById('alamat').innerText=d.alamat;
 if(d.link_daftar&&d.link_daftar.trim()){document.getElementById('btn-main').href=d.link_daftar;document.getElementById('btn-nav').href=d.link_daftar;document.getElementById('btn-nav').target="_blank"}
-if(d.logo&&d.logo.trim()){const l=document.getElementById('logo');l.src=d.logo;l.style.display='block'}
+if(d.logo&&d.logo.trim()){const l=document.getElementById('logo');l.src=d.logo;l.style.display='block';if(d.ukuran_logo)l.style.height=d.ukuran_logo+'px'}
 if(d.banner_utama&&d.banner_utama.trim())document.getElementById('hero').style.backgroundImage=`url('${d.banner_utama}')`;
 if(d.foto_kegiatan&&d.foto_kegiatan.length){document.getElementById('galeri').style.display='block';document.getElementById('nav-g').style.display='inline-block';const w=document.getElementById('wadah-g');d.foto_kegiatan.forEach(f=>{if(f&&f.trim()){const i=document.createElement('img');i.src=f;w.appendChild(i)}})}
 });
