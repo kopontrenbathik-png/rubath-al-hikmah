@@ -6,37 +6,38 @@
 <title>Pondok Pesantren Rubath Al Hikmah</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--dark:#07264a;--main:#0b4a8c;--accent:#f59e0b;--bg:#f8fafc}
+:root{--dark:#083b24;--main:#c2410c;--accent:#ea580c;--bg:#faf9f6}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',sans-serif;margin:0;background:var(--bg);color:#1e293b;line-height:1.7}
-.top-bar{background:var(--dark);color:#fff;font-size:13px;padding:7px 20px;display:flex;align-items:center}
-.badge{background:var(--accent);color:#000;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
+.top-bar{background:var(--dark);color:#fff;font-size:13px;padding:8px 20px;display:flex;align-items:center;border-bottom:2px solid var(--main)}
+.badge{background:var(--main);color:#fff;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
 .navbar{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:12px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
 .brand img{height:55px;width:auto;object-fit:contain;display:none}
-.brand span{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#64748b}
+.brand span{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--main)}
 .brand h1{margin:0;font-family:'Merriweather',serif;font-size:20px;color:var(--dark);font-weight:900}
 .nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .nav-links a{text-decoration:none;color:#334155;font-weight:600;font-size:14px}
 .nav-links a:hover{color:var(--main)}
-.btn-psb{background:var(--main);color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:700}
-.hero{position:relative;min-height:460px;background:var(--main) center/cover;display:flex;align-items:flex-end;padding:55px 6%;color:#fff}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(0,0,0,.45) 65%,rgba(0,0,0,.2) 100%);opacity:.88}
+.btn-psb{background:var(--main);color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:700;transition:.3s}
+.btn-psb:hover{background:var(--dark)}
+.hero{position:relative;min-height:460px;background:var(--dark) center/cover;display:flex;align-items:flex-end;padding:55px 6%;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(8,59,36,.75) 55%,rgba(194,65,12,.35) 100%);opacity:.92}
 .hero-box{position:relative;z-index:2;max-width:700px}
-.hero-sub{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+.hero-sub{font-size:13px;font-weight:700;letter-spacing:2px;color:#fdba74;text-transform:uppercase}
 .hero h2{font-family:'Merriweather',serif;font-size:36px;line-height:1.25;margin:10px 0 18px}
-.hero-btn{display:inline-block;background:var(--accent);color:#000;padding:12px 26px;border-radius:50px;font-weight:700;text-decoration:none}
+.hero-btn{display:inline-block;background:var(--main);color:#fff;padding:13px 28px;border-radius:50px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .wrap{max-width:1080px;margin:45px auto;padding:0 20px}
-.card{background:#fff;border-radius:12px;padding:34px;margin-bottom:30px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e2e8f0}
+.card{background:#fff;border-radius:12px;padding:34px;margin-bottom:30px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e7e5e4}
 .title{font-family:'Merriweather',serif;font-size:23px;color:var(--dark);margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--main);display:inline-block}
 .pre{white-space:pre-line;margin:0}
-.psb-box{background:#f8fafc;border-left:5px solid var(--main)}
+.psb-box{background:linear-gradient(135deg,#fff7ed,#f0fdf4);border-left:5px solid var(--main)}
 .btn-big{display:inline-block;background:var(--main);color:#fff;padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:700;margin-top:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:18px}
 .grid img{width:100%;height:200px;object-fit:cover;border-radius:10px}
-footer{background:var(--dark);color:#cbd5e1;padding:40px 6% 25px;margin-top:50px}
-.f-flex{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:25px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:25px}
-.f-copy{text-align:center;font-size:13px;margin-top:20px;color:#94a3b8}
+footer{background:var(--dark);color:#e2e8f0;padding:40px 6% 25px;margin-top:50px;border-top:4px solid var(--main)}
+.f-flex{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:25px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:25px}
+.f-copy{text-align:center;font-size:13px;margin-top:20px;color:#cbd5e1}
 @media(max-width:768px){.hero h2{font-size:25px}.nav-links{gap:12px}}
 </style>
 </head>
@@ -55,15 +56,14 @@ footer{background:var(--dark);color:#cbd5e1;padding:40px 6% 25px;margin-top:50px
 <div class="card" id="galeri" style="display:none"><h3 class="title">Galeri Kegiatan Santri</h3><div class="grid" id="wadah-g"></div></div>
 </div>
 <footer id="kontak">
-<div class="f-flex"><div><h3 id="f-nama" style="font-family:'Merriweather',serif;color:#fff;margin:0 0 8px">Pondok Pesantren Rubath Al Hikmah</h3><p id="alamat" style="margin:0;max-width:450px">Alamat Pondok</p></div><div><strong style="color:#fff;display:block;margin-bottom:6px">Tautan Cepat</strong><a href="#profil" style="color:#cbd5e1;text-decoration:none;display:block">Profil Lembaga</a><a href="#psb" style="color:#cbd5e1;text-decoration:none;display:block">Pendaftaran Santri Baru</a></div></div>
+<div class="f-flex"><div><h3 id="f-nama" style="font-family:'Merriweather',serif;color:#fff;margin:0 0 8px">Pondok Pesantren Rubath Al Hikmah</h3><p id="alamat" style="margin:0;max-width:450px">Alamat Pondok</p></div><div><strong style="color:#fff;display:block;margin-bottom:6px">Tautan Cepat</strong><a href="#profil" style="color:#e2e8f0;text-decoration:none;display:block">Profil Lembaga</a><a href="#psb" style="color:#e2e8f0;text-decoration:none;display:block">Pendaftaran Santri Baru</a></div></div>
 <div class="f-copy">&copy; 2026 Pondok Pesantren Rubath Al Hikmah.</div>
 </footer>
 <script>
 fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
 const r=document.documentElement.style;
-if(d.warna_utama)r.setProperty('--main',d.warna_utama);
-if(d.warna_gelap)r.setProperty('--dark',d.warna_gelap);
-if(d.warna_aksen)r.setProperty('--accent',d.warna_aksen);
+const tema={'Oranye Gelap Dominan & Hijau Tua':['#7c2d12','#064e3b','#d97706'],'Hijau Zamrud & Emas Klasik':['#064e3b','#15803d','#d97706'],'Cokelat Gelap & Oranye Bata':['#431407','#c2410c','#ea580c']};
+if(d.tema_warna&&tema[d.tema_warna]){r.setProperty('--dark',tema[d.tema_warna][0]);r.setProperty('--main',tema[d.tema_warna][1]);r.setProperty('--accent',tema[d.tema_warna][2])}
 if(d.nama_pondok){document.getElementById('nama').innerText=d.nama_pondok.replace(/pondok pesantren/i,'').trim()||d.nama_pondok;document.getElementById('f-nama').innerText=d.nama_pondok;document.title=d.nama_pondok}
 if(d.slogan)document.getElementById('slogan').innerText=d.slogan;
 if(d.running_text)document.getElementById('run').innerText=d.running_text;
