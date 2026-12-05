@@ -12,13 +12,16 @@ content:
         label: Nama Pondok Pesantren
         type: string
       - name: slogan
-        label: Slogan / Tagline Utama
+        label: Slogan Besar di Spanduk Utama
         type: string
       - name: logo
         label: Logo Pondok Pesantren
         type: image
+      - name: banner_utama
+        label: Foto Latar Spanduk Utama (Hero Banner)
+        type: image
       - name: running_text
-        label: Teks Berjalan (Running Text Pengumuman)
+        label: Teks Berjalan (Top Bar Pengumuman)
         type: string
       - name: profil
         label: Profil Singkat Pondok
