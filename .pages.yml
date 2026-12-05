@@ -3,8 +3,8 @@ media:
   output: images
 
 content:
-  - name: dashboard_utama
-    label: Dashboard Pengaturan Website
+  - name: portal_pesantren
+    label: Dashboard Portal Resmi Pesantren
     type: file
     path: data.json
     fields:
@@ -12,42 +12,84 @@ content:
         label: 1. Upload Logo Pondok Pesantren
         type: image
       - name: ukuran_logo
-        label: 2. Ukuran Tinggi Logo (dalam piksel, contoh 60 atau 85)
+        label: 2. Ukuran Tinggi Logo (piksel, contoh 60)
         type: number
-      - name: tema_warna
-        label: 3. Pilih Tema Warna Website
-        type: select
-        options:
-          values:
-            - Hijau Gelap & Oranye Gelap (Default)
-            - Oranye Gelap Dominan & Hijau Tua
-            - Hijau Zamrud & Emas Klasik
-            - Cokelat Gelap & Oranye Bata
       - name: nama_pondok
-        label: 4. Nama Pondok Pesantren
+        label: 3. Nama Pondok Pesantren
         type: string
       - name: running_text
-        label: 5. Teks Berjalan (Running Text Atas)
+        label: 4. Teks Berjalan (Info Terkini Atas)
         type: string
       - name: banner_utama
-        label: 6. Foto Latar Spanduk Utama (Hero Banner)
+        label: 5. Foto Latar Spanduk Utama (Hero Banner)
         type: image
       - name: slogan
-        label: 7. Slogan Besar di Spanduk Utama
+        label: 6. Slogan / Visi Utama di Spanduk
         type: string
+      - name: link_daftar
+        label: 7. Kontak WA Panitia (Format 62812xxx atau Link Form)
+        type: string
+      - name: pilar_unggulan
+        label: 8. Tiga Pilar Unggulan (Nomor 01, 02, 03)
+        type: object
+        list: true
+        fields:
+          - name: judul
+            label: Judul Pilar
+            type: string
+          - name: deskripsi
+            label: Keterangan Singkat
+            type: text
       - name: profil
-        label: 8. Isi Halaman Profil Pondok
+        label: 9. Profil & Sejarah Pondok
+        type: text
+      - name: visi_misi
+        label: 10. Visi, Misi & Tujuan
         type: text
       - name: info_psb
-        label: 9. Informasi & Syarat PSB
+        label: 11. Informasi Penerimaan Santri Baru (PSB)
         type: text
-      - name: link_daftar
-        label: 10. Link Google Form / WhatsApp Panitia
-        type: string
+      - name: berita_terkini
+        label: 12. Berita & Pengumuman Pondok (Bisa Tambah Terus)
+        type: object
+        list: true
+        fields:
+          - name: tanggal
+            label: Tanggal (contoh 06 Des 2026)
+            type: string
+          - name: kategori
+            label: Kategori (Berita / Pengumuman / Agenda)
+            type: string
+          - name: judul
+            label: Judul Berita
+            type: string
+          - name: isi
+            label: Isi Ringkas Berita
+            type: text
+          - name: foto
+            label: Foto Berita (Opsional)
+            type: image
+      - name: fitur_tambahan
+        label: 13. TAMBAH FITUR / SEKSI BARU (Dinamis)
+        type: object
+        list: true
+        fields:
+          - name: nama_menu
+            label: Nama Menu di Navigasi Atas (contoh Jadwal Santri)
+            type: string
+          - name: judul_seksi
+            label: Judul Bagian di Halaman
+            type: string
+          - name: isi_fitur
+            label: Isi / Keterangan Lengkap Fitur
+            type: text
+          - name: foto_fitur
+            label: Foto Pendukung (Opsional)
+            type: image
       - name: foto_kegiatan
-        label: 11. Galeri Foto Kegiatan Santri
+        label: 14. Galeri Foto Kegiatan Santri
         type: image
         list: true
       - name: alamat
-        label: 12. Alamat Lengkap & Kontak Footer
+        label: 15. Alamat Lengkap Pondok (Footer)
         type: string
