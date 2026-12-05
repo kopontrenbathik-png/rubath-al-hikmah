@@ -6,74 +6,111 @@
 <title>Pondok Pesantren Rubath Al Hikmah</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--dark:#083b24;--main:#c2410c;--accent:#ea580c;--bg:#faf9f6}
+:root{--green:#083b24;--green-mid:#0f5132;--orange:#c2410c;--bg:#f8faf9;--text:#1e293b}
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',sans-serif;margin:0;background:var(--bg);color:#1e293b;line-height:1.7}
-.top-bar{background:var(--dark);color:#fff;font-size:13px;padding:8px 20px;display:flex;align-items:center;border-bottom:2px solid var(--main)}
-.badge{background:var(--main);color:#fff;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
-.navbar{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:12px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
-.brand img{height:55px;width:auto;object-fit:contain;display:none}
-.brand span{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--main)}
-.brand h1{margin:0;font-family:'Merriweather',serif;font-size:20px;color:var(--dark);font-weight:900}
-.nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.nav-links a{text-decoration:none;color:#334155;font-weight:600;font-size:14px}
-.nav-links a:hover{color:var(--main)}
-.btn-psb{background:var(--main);color:#fff!important;padding:10px 22px;border-radius:50px;font-weight:700;transition:.3s}
-.btn-psb:hover{background:var(--dark)}
-.hero{position:relative;min-height:460px;background:var(--dark) center/cover;display:flex;align-items:flex-end;padding:55px 6%;color:#fff}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,rgba(8,59,36,.75) 55%,rgba(194,65,12,.35) 100%);opacity:.92}
-.hero-box{position:relative;z-index:2;max-width:700px}
-.hero-sub{font-size:13px;font-weight:700;letter-spacing:2px;color:#fdba74;text-transform:uppercase}
-.hero h2{font-family:'Merriweather',serif;font-size:36px;line-height:1.25;margin:10px 0 18px}
-.hero-btn{display:inline-block;background:var(--main);color:#fff;padding:13px 28px;border-radius:50px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.wrap{max-width:1080px;margin:45px auto;padding:0 20px}
-.card{background:#fff;border-radius:12px;padding:34px;margin-bottom:30px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e7e5e4}
-.title{font-family:'Merriweather',serif;font-size:23px;color:var(--dark);margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--main);display:inline-block}
+body{font-family:'Plus Jakarta Sans',sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.7}
+.top-bar{background:var(--green);color:#fff;font-size:13px;padding:7px 5%;display:flex;align-items:center;border-bottom:2px solid var(--orange)}
+.badge{background:var(--orange);color:#fff;font-weight:700;padding:2px 10px;border-radius:4px;margin-right:12px;font-size:11px;white-space:nowrap}
+.navbar{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,.06);position:sticky;top:0;z-index:999;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{height:56px;width:auto;object-fit:contain;display:none}
+.brand span{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--orange)}
+.brand h1{margin:0;font-family:'Merriweather',serif;font-size:19px;color:var(--green);font-weight:900}
+.nav-menu{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.nav-item{position:relative}
+.nav-link{text-decoration:none;color:#334155;font-weight:600;font-size:14px;padding:8px 0;display:inline-block}
+.nav-link:hover{color:var(--orange)}
+.dropdown{display:none;position:absolute;top:100%;left:0;background:#fff;min-width:200px;box-shadow:0 10px 25px rgba(0,0,0,.1);border-radius:8px;padding:8px 0;border-top:3px solid var(--orange);z-index:1000}
+.nav-item:hover .dropdown{display:block}
+.dropdown a{display:block;padding:8px 16px;text-decoration:none;color:#334155;font-size:13.5px}
+.dropdown a:hover{background:#fff7ed;color:var(--orange)}
+.btn-psb{background:var(--orange);color:#fff!important;padding:9px 22px;border-radius:50px;font-weight:700;font-size:14px;text-decoration:none}
+.hero{position:relative;min-height:460px;background:var(--green) center/cover;display:flex;align-items:flex-end;padding:55px 6%;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,59,36,.92) 0%,rgba(8,59,36,.72) 55%,rgba(194,65,12,.38) 100%)}
+.hero-box{position:relative;z-index:2;max-width:740px}
+.hero-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:#fdba74;text-transform:uppercase;margin-bottom:8px}
+.hero h2{font-family:'Merriweather',serif;font-size:35px;line-height:1.25;margin:0 0 20px}
+.quick-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.q-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 18px;border-radius:50px;text-decoration:none;font-size:13.5px;font-weight:600}
+.q-btn.primary{background:var(--orange);border-color:var(--orange)}
+.wrap{max-width:1120px;margin:45px auto;padding:0 20px}
+.sec-head{margin-bottom:24px}
+.sec-head span{font-size:12px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1.5px}
+.sec-head h3{font-family:'Merriweather',serif;font-size:25px;color:var(--green);margin:4px 0 0}
+.pilar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-bottom:45px}
+.pilar-card{background:#fff;padding:26px;border-radius:12px;border:1px solid #e2e8f0;border-top:4px solid var(--green)}
+.pilar-num{font-family:'Merriweather',serif;font-size:26px;font-weight:900;color:var(--orange);margin-bottom:8px}
+.pilar-card h4{margin:0 0 8px;font-size:18px;color:var(--green)}
+.box{background:#fff;border-radius:12px;padding:34px;margin-bottom:32px;box-shadow:0 4px 20px rgba(0,0,0,.04);border:1px solid #e2e8f0}
 .pre{white-space:pre-line;margin:0}
-.psb-box{background:linear-gradient(135deg,#fff7ed,#f0fdf4);border-left:5px solid var(--main)}
-.btn-big{display:inline-block;background:var(--main);color:#fff;padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:700;margin-top:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:18px}
-.grid img{width:100%;height:200px;object-fit:cover;border-radius:10px}
-footer{background:var(--dark);color:#e2e8f0;padding:40px 6% 25px;margin-top:50px;border-top:4px solid var(--main)}
-.f-flex{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:25px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:25px}
-.f-copy{text-align:center;font-size:13px;margin-top:20px;color:#cbd5e1}
-@media(max-width:768px){.hero h2{font-size:25px}.nav-links{gap:12px}}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.news-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0}
+.news-card img{width:100%;height:185px;object-fit:cover}
+.news-body{padding:20px}
+.news-meta{font-size:12px;color:var(--orange);font-weight:700;margin-bottom:6px;text-transform:uppercase}
+.psb-banner{background:linear-gradient(135deg,var(--green),var(--green-mid));color:#fff;border-radius:14px;padding:38px;margin-bottom:38px;border-left:6px solid var(--orange)}
+.btn-wa{display:inline-block;background:var(--orange);color:#fff;padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:700;margin-top:18px}
+.galeri-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.galeri-grid img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+footer{background:var(--green);color:#cbd5e1;padding:42px 6% 24px;margin-top:55px;border-top:5px solid var(--orange)}
+.f-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:28px}
+.f-grid h4{color:#fff;font-family:'Merriweather',serif;margin:0 0 10px}
+.f-grid a{color:#cbd5e1;text-decoration:none;display:block;margin-bottom:6px;font-size:14px}
+.f-copy{text-align:center;font-size:13px;margin-top:20px;color:#94a3b8}
+@media(max-width:768px){.hero h2{font-size:24px}.nav-menu{gap:12px}}
 </style>
 </head>
 <body>
 <div class="top-bar"><span class="badge">INFO TERKINI</span><marquee id="run">Selamat Datang di Portal Resmi Pondok Pesantren Rubath Al Hikmah...</marquee></div>
 <nav class="navbar">
 <a href="#" class="brand"><img id="logo" src="" alt="Logo"><div><span>PONDOK PESANTREN</span><h1 id="nama">Rubath Al Hikmah</h1></div></a>
-<div class="nav-links"><a href="#profil">Profil</a><a href="#psb">Info PSB</a><a href="#galeri" id="nav-g" style="display:none">Galeri</a><a href="#kontak">Kontak</a><a id="btn-nav" href="#psb" class="btn-psb">Daftar PSB</a></div>
+<div class="nav-menu" id="nav-menu">
+<div class="nav-item"><a href="#profil" class="nav-link">Profil &#9662;</a><div class="dropdown"><a href="#profil">Sekilas & Sejarah</a><a href="#visi">Visi, Misi & Tujuan</a></div></div>
+<a href="#berita" class="nav-link" id="nav-berita" style="display:none">Berita</a>
+<a href="#galeri" class="nav-link" id="nav-galeri" style="display:none">Galeri</a>
+<a href="#kontak" class="nav-link">Kontak</a>
+<a href="#psb" class="btn-psb">Info PSB</a>
+</div>
 </nav>
 <section class="hero" id="hero">
-<div class="hero-box"><span class="hero-sub">Portal Resmi Pesantren</span><h2 id="slogan">Mencetak Generasi Berakhlak Mulia, Berilmu Amaliyah & Beramal Ilmiyah</h2><a href="#psb" class="hero-btn">Informasi Pendaftaran Santri Baru &rarr;</a></div>
+<div class="hero-box"><span class="hero-tag">Portal Resmi Lembaga Pendidikan Islam</span><h2 id="slogan">Mencetak Generasi Berakhlak Mulia, Berilmu Amaliyah & Beramal Ilmiyah</h2>
+<div class="quick-links"><a href="#psb" class="q-btn primary">Pendaftaran Santri Baru</a><a href="#profil" class="q-btn">Profil Pondok</a><a href="#visi" class="q-btn">Visi & Misi</a></div></div>
 </section>
 <div class="wrap">
-<div class="card" id="profil"><h3 class="title">Profil Pondok Pesantren</h3><p id="txt-profil" class="pre">Memuat profil...</p></div>
-<div class="card psb-box" id="psb"><h3 class="title">Penerimaan Santri Baru (PSB)</h3><p id="txt-psb" class="pre">Memuat informasi PSB...</p><a id="btn-main" href="#" target="_blank" class="btn-big">Daftar Online / Hubungi Panitia PSB</a></div>
-<div class="card" id="galeri" style="display:none"><h3 class="title">Galeri Kegiatan Santri</h3><div class="grid" id="wadah-g"></div></div>
+<div id="wadah-pilar" class="pilar-grid" style="display:none"></div>
+<div class="box" id="profil"><div class="sec-head"><span>Tentang Kami</span><h3>Profil Pondok Pesantren</h3></div><p id="txt-profil" class="pre">Memuat profil...</p></div>
+<div class="box" id="visi" style="display:none"><div class="sec-head"><span>Arah Pendidikan</span><h3>Visi, Misi & Tujuan</h3></div><p id="txt-visi" class="pre"></p></div>
+<div id="wadah-fitur-dinamis"></div>
+<div id="berita" style="display:none;margin-bottom:40px"><div class="sec-head"><span>Kabar Pondok</span><h3>Berita & Pengumuman Terkini</h3></div><div class="news-grid" id="wadah-berita"></div></div>
+<div class="psb-banner" id="psb"><h3 style="font-family:'Merriweather',serif;margin:0 0 12px">Penerimaan Santri Baru (PSB)</h3><p id="txt-psb" class="pre">Memuat informasi PSB...</p><a id="btn-wa-utama" href="#" target="_blank" class="btn-wa">Hubungi Panitia PSB via WhatsApp &rarr;</a></div>
+<div class="box" id="galeri" style="display:none"><div class="sec-head"><span>Dokumentasi</span><h3>Galeri Kegiatan Santri</h3></div><div class="galeri-grid" id="wadah-galeri"></div></div>
 </div>
 <footer id="kontak">
-<div class="f-flex"><div><h3 id="f-nama" style="font-family:'Merriweather',serif;color:#fff;margin:0 0 8px">Pondok Pesantren Rubath Al Hikmah</h3><p id="alamat" style="margin:0;max-width:450px">Alamat Pondok</p></div><div><strong style="color:#fff;display:block;margin-bottom:6px">Tautan Cepat</strong><a href="#profil" style="color:#e2e8f0;text-decoration:none;display:block">Profil Lembaga</a><a href="#psb" style="color:#e2e8f0;text-decoration:none;display:block">Pendaftaran Santri Baru</a></div></div>
+<div class="f-grid">
+<div><h4 id="f-nama">Pondok Pesantren Rubath Al Hikmah</h4><p id="alamat" style="margin:0;font-size:14px">Alamat Pondok</p></div>
+<div><h4>Tentang Pondok</h4><a href="#profil">Profil & Sejarah</a><a href="#visi">Visi & Misi</a><a href="#psb">Info PSB</a></div>
+<div><h4>Layanan & Kontak</h4><a id="f-wa" href="#" target="_blank">Hubungi Sekretariat (WhatsApp)</a></div>
+</div>
 <div class="f-copy">&copy; 2026 Pondok Pesantren Rubath Al Hikmah.</div>
 </footer>
 <script>
+function formatWA(l){if(!l)return"#psb";let s=l.trim().replace(/[\s-]/g,'');if(/^08\d+/.test(s))return"https://wa.me"+s.substring(1);if(/^62\d+/.test(s))return"https://wa.me"+s;if(/^\+62\d+/.test(s))return"https://wa.me"+s.substring(1);return l.trim()}
 fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
-const r=document.documentElement.style;
-const tema={'Oranye Gelap Dominan & Hijau Tua':['#7c2d12','#064e3b','#d97706'],'Hijau Zamrud & Emas Klasik':['#064e3b','#15803d','#d97706'],'Cokelat Gelap & Oranye Bata':['#431407','#c2410c','#ea580c']};
-if(d.tema_warna&&tema[d.tema_warna]){r.setProperty('--dark',tema[d.tema_warna][0]);r.setProperty('--main',tema[d.tema_warna][1]);r.setProperty('--accent',tema[d.tema_warna][2])}
 if(d.nama_pondok){document.getElementById('nama').innerText=d.nama_pondok.replace(/pondok pesantren/i,'').trim()||d.nama_pondok;document.getElementById('f-nama').innerText=d.nama_pondok;document.title=d.nama_pondok}
 if(d.slogan)document.getElementById('slogan').innerText=d.slogan;
 if(d.running_text)document.getElementById('run').innerText=d.running_text;
 if(d.profil)document.getElementById('txt-profil').innerText=d.profil;
+if(d.visi_misi&&d.visi_misi.trim()){document.getElementById('visi').style.display='block';document.getElementById('txt-visi').innerText=d.visi_misi}
 if(d.info_psb)document.getElementById('txt-psb').innerText=d.info_psb;
 if(d.alamat)document.getElementById('alamat').innerText=d.alamat;
-if(d.link_daftar&&d.link_daftar.trim()){document.getElementById('btn-main').href=d.link_daftar;document.getElementById('btn-nav').href=d.link_daftar;document.getElementById('btn-nav').target="_blank"}
+const wUrl=formatWA(d.link_daftar);
+if(d.link_daftar&&d.link_daftar.trim()){document.getElementById('btn-wa-utama').href=wUrl;document.getElementById('f-wa').href=wUrl}
 if(d.logo&&d.logo.trim()){const l=document.getElementById('logo');l.src=d.logo;l.style.display='block';if(d.ukuran_logo)l.style.height=d.ukuran_logo+'px'}
 if(d.banner_utama&&d.banner_utama.trim())document.getElementById('hero').style.backgroundImage=`url('${d.banner_utama}')`;
-if(d.foto_kegiatan&&d.foto_kegiatan.length){document.getElementById('galeri').style.display='block';document.getElementById('nav-g').style.display='inline-block';const w=document.getElementById('wadah-g');d.foto_kegiatan.forEach(f=>{if(f&&f.trim()){const i=document.createElement('img');i.src=f;w.appendChild(i)}})}
+if(d.pilar_unggulan&&d.pilar_unggulan.length){const wp=document.getElementById('wadah-pilar');wp.style.display='grid';d.pilar_unggulan.forEach((p,i)=>{wp.innerHTML+=`<div class="pilar-card"><div class="pilar-num">0${i+1}</div><h4>${p.judul||''}</h4><p class="pre">${p.deskripsi||''}</p></div>`})}
+if(d.berita_terkini&&d.berita_terkini.length){document.getElementById('berita').style.display='block';document.getElementById('nav-berita').style.display='inline-block';const wb=document.getElementById('wadah-berita');d.berita_terkini.forEach(b=>{wb.innerHTML+=`<div class="news-card">${b.foto?`<img src="${b.foto}">`:''}<div class="news-body"><div class="news-meta">${b.kategori||'Berita'} &bull; ${b.tanggal||''}</div><h4 style="margin:0 0 8px;color:var(--green)">${b.judul||''}</h4><p class="pre" style="font-size:14px">${b.isi||''}</p></div></div>`})}
+if(d.fitur_tambahan&&d.fitur_tambahan.length){const wf=document.getElementById('wadah-fitur-dinamis');const nm=document.getElementById('nav-menu');const bPsb=nm.querySelector('.btn-psb');d.fitur_tambahan.forEach((f,i)=>{const id='fitur-'+i;if(f.nama_menu){const a=document.createElement('a');a.href='#'+id;a.className='nav-link';a.innerText=f.nama_menu;nm.insertBefore(a,bPsb)}wf.innerHTML+=`<div class="box" id="${id}"><div class="sec-head"><span>${f.nama_menu||'Informasi'}</span><h3>${f.judul_seksi||''}</h3></div>${f.foto_fitur?`<img src="${f.foto_fitur}" style="max-width:100%;max-height:320px;border-radius:10px;margin-bottom:16px;display:block">`:''}<p class="pre">${f.isi_fitur||''}</p></div>`})}
+if(d.foto_kegiatan&&d.foto_kegiatan.length){document.getElementById('galeri').style.display='block';document.getElementById('nav-galeri').style.display='inline-block';const wg=document.getElementById('wadah-galeri');d.foto_kegiatan.forEach(f=>{if(f&&f.trim()){const i=document.createElement('img');i.src=f;wg.appendChild(i)}})}
 });
 </script>
 </body>
