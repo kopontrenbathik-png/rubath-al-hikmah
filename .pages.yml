@@ -1,0 +1,38 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: pengaturan_web
+    label: Pengaturan Website & Info PSB
+    type: file
+    path: data.json
+    fields:
+      - name: nama_pondok
+        label: Nama Pondok Pesantren
+        type: string
+      - name: slogan
+        label: Slogan / Tagline Utama
+        type: string
+      - name: logo
+        label: Logo Pondok Pesantren
+        type: image
+      - name: running_text
+        label: Teks Berjalan (Running Text Pengumuman)
+        type: string
+      - name: profil
+        label: Profil Singkat Pondok
+        type: text
+      - name: info_psb
+        label: Informasi & Syarat PSB
+        type: text
+      - name: link_daftar
+        label: Link Google Form / WhatsApp Panitia
+        type: string
+      - name: foto_kegiatan
+        label: Galeri Foto Kegiatan Santri
+        type: image
+        list: true
+      - name: alamat
+        label: Alamat Lengkap Pondok
+        type: string
